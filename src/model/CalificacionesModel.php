@@ -105,7 +105,7 @@ class CalificacionesModel  extends \Franky\Database\Mysql\objectOperations
                 }
                 else
                 {
-                    if(in_array($k,['id','aprovado','status'])) {
+                    if(in_array($k,['id','id_item','tabla','aprovado','status'])) {
                         $this->where()->addAnd("calificaciones_calificaciones.".$k,$v,'=');
                     } else {
                         $this->where()->addAnd("calificaciones_calificaciones.".$k,"%".$v."%",'like');

@@ -1,0 +1,114 @@
+.calificaciones-comentarios {
+    clear: both;
+    width: 100%;
+    max-width: 980px;
+    margin: 32px auto;
+    color: #263238;
+
+    &__header {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #e5e9ec;
+
+        h2 {
+            margin: 0;
+            font-size: 2.2rem;
+        }
+
+        span {
+            color: #718096;
+            font-size: 1.35rem;
+        }
+    }
+
+    &__resumen {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+
+        .rating { color: #e6a700; }
+    }
+
+    &__carga {
+        padding: 18px 0;
+        color: #718096;
+        font-size: 1.4rem;
+        text-align: center;
+    }
+
+    &__carga.is-loading { color: #263238; }
+
+    &__promedio {
+        color: #263238 !important;
+        font-size: 1.8rem !important;
+        font-weight: 700;
+    }
+
+    &__lista { width: 100%; }
+
+    &__item {
+        padding: 20px 0;
+        border-bottom: 1px solid #edf0f2;
+
+        h3 {
+            margin: 8px 0 5px;
+            font-size: 1.65rem;
+        }
+
+        p {
+            margin: 8px 0 0;
+            color: #4a5560;
+            font-size: 1.5rem;
+            line-height: 1.65;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    &__meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+
+        strong { font-size: 1.55rem; }
+
+        time {
+            color: #718096;
+            font-size: 1.35rem;
+        }
+    }
+
+    &__rating {
+        .rating {
+            margin: 7px 0;
+            color: #e6a700;
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .calificaciones-comentarios {
+        margin: 24px auto;
+        padding: 0 12px;
+        box-sizing: border-box;
+
+        &__header {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 5px;
+
+            h2 { font-size: 1.9rem; }
+        }
+
+        &__meta {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 4px;
+        }
+    }
+}

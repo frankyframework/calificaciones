@@ -47,6 +47,89 @@ function getFrmCalificacion($seccion,$tabla,$id)
     ]);   
 }
 
+/** Devuelve un lote de opiniones aprobadas y el resumen general del registro. */
+function calificaciones_getPaginaComentarios($seccion, $tabla, $id, $pagina = 1)
+{
+    // Limitar los identificadores permitidos antes de usarlos como nombres de tabla.
+    $tablas_item = [
+        'catalog' => ['tabla' => 'catalog_products', 'campo' => 'name', 'id' => 'id'],
+        'blog' => ['tabla' => 'blog', 'campo' => 'titulo', 'id' => 'id']
+    ];
+    if (!isset($tablas_item[$seccion]) || $tablas_item[$seccion]['tabla'] !== $tabla || !is_numeric($id) || (int) $id < 1) {
+        return ['comentarios' => [], 'total' => 0, 'promedio' => null, 'hay_mas' => false];
+    }
+
+    $por_pagina = (int) getCoreConfig($seccion.'/calificaciones/comentarios-por-pagina');
+    if ($por_pagina < 1) {
+        $por_pagina = 10;
+    }
+    $por_pagina = min($por_pagina, 100);
+
+    $model = new \Calificaciones\model\CalificacionesModel();
+    $model->setTablaItem($tabla);
+    $model->setCampoItem($tablas_item[$seccion]['campo']);
+    $model->setCampoItemId($tablas_item[$seccion]['id']);
+    $model->setPage(max(1, (int) $pagina));
+    $model->setTampag($por_pagina);
+    $model->setOrdensql('calificaciones_calificaciones.createdAt DESC');
+    $model->getFullData([
+        'tabla' => $tabla,
+        'id_item' => (int) $id,
+        'aprovado' => 1,
+        'status' => 1
+    ]);
+
+    $comentarios = [];
+    while ($registro = $model->getRows()) {
+        $comentarios[] = $registro;
+    }
+
+    $promedio = null;
+    $generales = new \Calificaciones\model\CalificacionesgeneralesModel();
+    if ($generales->getData(['tabla' => $tabla, 'id_item' => (int) $id]) == REGISTRO_SUCCESS) {
+        $resumen = $generales->getRows();
+        if (isset($resumen['calificacion']) && is_numeric($resumen['calificacion']) && $resumen['calificacion'] > 0) {
+            $promedio = (float) $resumen['calificacion'];
+        }
+    }
+
+    $total = (int) $model->getTotal();
+    return [
+        'comentarios' => $comentarios,
+        'total' => $total,
+        'promedio' => $promedio,
+        'pagina' => max(1, (int) $pagina),
+        'por_pagina' => $por_pagina,
+        'hay_mas' => max(1, (int) $pagina) * $por_pagina < $total
+    ];
+}
+
+/** Renderiza el primer lote y activa la carga progresiva cuando hace falta. */
+function getListaCalificaciones($seccion, $tabla, $id)
+{
+    if (getCoreConfig($seccion.'/calificaciones/enabled') != 1) {
+        return '';
+    }
+
+    global $MyMetatag;
+    $MyMetatag->setCss('/static/'.getCoreConfig('base/debug/cacheversion').'/calificaciones/web/css/calificaciones.css');
+    $pagina = calificaciones_getPaginaComentarios($seccion, $tabla, $id, 1);
+    if ($pagina['total'] > $pagina['por_pagina']) {
+        $MyMetatag->setJs('/static/'.getCoreConfig('base/debug/cacheversion').'/calificaciones/web/js/comentarios.js');
+    }
+
+    return render(PROJECT_DIR.'/modulos/calificaciones/diseno/comentarios.phtml', [
+        'comentarios' => $pagina['comentarios'],
+        'total' => $pagina['total'],
+        'promedio' => $pagina['promedio'],
+        'seccion' => $seccion,
+        'tabla' => $tabla,
+        'id_item' => (int) $id,
+        'hay_mas' => $pagina['hay_mas'],
+        'pagina_siguiente' => 2
+    ]);
+}
+
 
 function calificaciones_completarTareas()
 {

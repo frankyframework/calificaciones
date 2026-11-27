@@ -1,0 +1,27 @@
+<?php if (!empty($comentarios)): ?>
+<section class="calificaciones-comentarios" aria-labelledby="calificaciones-comentarios-titulo">
+    <header class="calificaciones-comentarios__header">
+        <h2 id="calificaciones-comentarios-titulo">Opiniones de clientes</h2>
+        <div class="calificaciones-comentarios__resumen">
+            <?php if ($promedio !== null): ?>
+                <span class="calificaciones-comentarios__promedio"><?= number_format($promedio, 1) ?></span>
+                <?= calificaciones_getStarsHTML($promedio) ?>
+            <?php endif; ?>
+            <span><?= (int) $total ?> <?= $total === 1 ? 'opinión' : 'opiniones' ?></span>
+        </div>
+    </header>
+    <div class="calificaciones-comentarios__lista">
+        <?php foreach ($comentarios as $comentario): ?>
+            <?= render(PROJECT_DIR.'/modulos/calificaciones/diseno/comentario.phtml', ['comentario' => $comentario]) ?>
+        <?php endforeach; ?>
+    </div>
+    <?php if ($hay_mas): ?>
+        <div class="calificaciones-comentarios__carga" data-calificaciones-carga
+             data-seccion="<?= htmlspecialchars($seccion, ENT_QUOTES, 'UTF-8') ?>"
+             data-tabla="<?= htmlspecialchars($tabla, ENT_QUOTES, 'UTF-8') ?>"
+             data-id="<?= (int) $id_item ?>"
+             data-pagina="<?= (int) $pagina_siguiente ?>"
+             aria-live="polite">Cargando más opiniones…</div>
+    <?php endif; ?>
+</section>
+<?php endif; ?>

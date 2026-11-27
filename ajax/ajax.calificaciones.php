@@ -23,6 +23,23 @@ function ajax_calificaciones_getPendientesRevisar($permiso,$tabla,$seccion)
     return $respuesta;
 }
 
+function ajax_calificaciones_getComentarios($seccion, $tabla, $id, $pagina)
+{
+    if (!in_array($seccion, ['blog', 'catalog'], true)
+        || getCoreConfig($seccion.'/calificaciones/enabled') != 1
+        || !is_numeric($id) || (int) $id < 1) {
+        return ['html' => '', 'hay_mas' => false];
+    }
+
+    $datos = calificaciones_getPaginaComentarios($seccion, $tabla, (int) $id, max(1, (int) $pagina));
+    $html = '';
+    foreach ($datos['comentarios'] as $comentario) {
+        $html .= render(PROJECT_DIR.'/modulos/calificaciones/diseno/comentario.phtml', ['comentario' => $comentario]);
+    }
+
+    return ['html' => $html, 'hay_mas' => $datos['hay_mas']];
+}
+
 function Calificaciones_AprovarCalificacion($id,$status)
 {
     global $MySession;
@@ -226,6 +243,7 @@ function Calificaciones_StatusAdminCalificacion($id,$status)
 }
 
 $MyAjax->register("ajax_calificaciones_getPendientesRevisar");
+$MyAjax->register("ajax_calificaciones_getComentarios");
 $MyAjax->register("Calificaciones_AprovarCalificacion");
 $MyAjax->register("Calificaciones_StatusCalificacion");
 $MyAjax->register("Calificaciones_StatusAdminCalificacion");
