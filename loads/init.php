@@ -13,5 +13,5 @@ if (function_exists('bind_textdomain_codeset'))
 
 $ObserverManager->addObserver('login_user','calificaciones_completarTareas');
 
-$MyMetatag->setJs("/modulos/calificaciones/web/js/calificaciones.js");
+$MyMetatag->setJs("/static/".getCoreConfig('base/debug/cacheversion')."/calificaciones/web/js/calificaciones.js");
 ?>

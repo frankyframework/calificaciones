@@ -18,7 +18,9 @@
         <div class="clear"></div>
         </div>
         <script>
-            var r = new rating('stars', 5,  '' || 0 , true, 'calificacion');
+            $(window).on('load',function(){
+                var r = new rating('stars', 5,  '' || 0 , true, 'calificacion');
+            });      
         </script>
     <?php endif; ?>
 
