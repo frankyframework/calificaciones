@@ -1,32 +1,28 @@
 {
-    "schema" :
-    {
-        "attributes":[
+    "schema": {
+        "attributes": [
             {
-                "name":"id_item",
-                "type":"int",
-                "length":11,
-                "null":0
+                "name": "id_item",
+                "type": "int",
+                "length": 11,
+                "null": 0
             },
             {
-                "name":"calificacion",
-                "type":"int",
-                "length":11,
-                "null":0
+                "name": "calificacion",
+                "type": "int",
+                "length": 11,
+                "null": 0
             },
-            
             {
-                "name":"tabla",
-                "type":"varchar",
-                "length":255,
-                "null":0
+                "name": "tabla",
+                "type": "varchar",
+                "length": 255,
+                "null": 0
             }
         ],
-        "config":{
-            "engine":"MyISAM"
-            
+        "config": {
+            "engine": "MyISAM"
         }
-    }
-    ,
-    "data":[]
+    },
+    "data": []
 }
